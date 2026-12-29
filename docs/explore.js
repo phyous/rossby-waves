@@ -26,11 +26,22 @@ function background(){
  c.clearRect(0,0,700,580);
  for(const [x,y,r,a] of dust) dot(x,y,r,'rgba(178,216,232,'+a+')');
 }
-// Exact counts in research/triads.txt at L = 216. Here x = F_threshold / L².
-const counts={32:1362978,64:685742,128:341944,256:170240};
+// See demo/counts.csv and demo/reproduce.py. Each step halves the radius limit.
+const counts={16:1342561896,64:343092842,256:86234522,1024:21577398};
+const limits={16:'Full',64:'½',256:'¼',1024:'⅛'};
 const format=v=>v.toLocaleString('en-US');
+const estimate=x=>Math.round(.020058895 * 1024**4 / x);
 function update(){
- note.textContent=val+'× cutoff · '+format(counts[val])+' wave trios above it';
+ const interactive=scene>=2;
+ $('.modes').hidden=!interactive;
+ run.hidden=scene===3;
+ // A static bar chart replaces the globe in the final chapter.
+ canvas.setAttribute('aria-label',interactive
+  ? 'Wave groups under each radius limit. Full, 1,342,561,896. Half, 343,092,842. Quarter, 86,234,522. Eighth, 21,577,398.'
+  : 'An illustration of three Rossby waves on a globe.');
+ note.textContent=interactive
+  ? limits[val]+' limit · '+format(counts[val])+' groups of waves'
+  : 'Three Rossby waves · Illustration';
 }
 const R=214,cy=239;
 const tilt=-.29, ct=Math.cos(tilt),st=Math.sin(tilt);
@@ -83,21 +94,32 @@ function globe(){
  c.beginPath();c.arc(350,cy,R,0,tau);c.strokeStyle='#a5ece6aa';c.lineWidth=1.6;c.stroke();
 }
 function bars(){
- const pad=128;
- for(const [j,x] of [32,64,128,256].entries()){
-  const y=118+j*92,w=440*counts[x]/counts[32];
-  label(x+'×',pad-18,y+6,x===val?gold:cream,25,'right');
-  label(format(counts[x]),pad,y-21,x===val?gold:cream,24,'left');
-  c.fillStyle='#233e4a';c.fillRect(pad,y-8,440,16);
+ const pad=140;
+ label('Groups below each radius limit',350,66,cream,36,'center','Newsreader',440);
+ for(const [j,x] of [16,64,256,1024].entries()){
+  const y=142+j*87,w=469*counts[x]/counts[16];
+  label(limits[x],pad-18,y+6,x===val?gold:cream,29,'right');
+  label(format(counts[x]),pad,y-21,x===val?gold:cream,25,'left');
+  c.fillStyle='#233e4a';c.fillRect(pad,y-8,469,16);
   c.fillStyle=x===val?gold:'#79c7c5';c.fillRect(pad,y-8,w,16);
-  if(x===val)dot(pad+w,y,10,cream,12);
  }
 }
 function draw(){
  background();
  if(scene===3)bars();else globe();
- label(format(counts[val])+' trios',350,519,cream,47,'center','Newsreader',420);
- label('above '+val+'× the reference setting',350,555,aqua,23);
+ const x=scene>=2?val:1024;
+ if(scene===1){
+  label('Two waves can give a third',350,504,cream,35,'center','Newsreader',420);
+  label('a push at just the right moment.',350,548,gold,35,'center','Newsreader',420);
+  return;
+ }
+ const small=n=>(n/1e6).toFixed(2)+' million';
+ const display=n=>scene<2?small(n):format(n);
+ label('Formula',192,497,aqua,25);
+ label('Computer count',508,497,gold,25);
+ line(350,476,350,553,'#97bac866',1.5);
+ label(display(estimate(x)),192,548,cream,41,'center','Newsreader',450);
+ label(display(counts[x]),508,548,cream,41,'center','Newsreader',450);
 }
 function refresh(){
  for(const b of buttons) b.setAttribute('aria-pressed',Number(b.dataset.val)===val);
@@ -108,7 +130,7 @@ function refresh(){
 }
 function sync(){
  cancelAnimationFrame(raf);last=0;
- if(visible&&playing&&!document.hidden) raf=requestAnimationFrame(tick);
+ if(visible&&playing&&scene!==3&&!document.hidden) raf=requestAnimationFrame(tick);
 }
 function tick(now){
  if(!last||now-last>=32){
@@ -123,7 +145,7 @@ function scrollStory(){
  frame.style.setProperty('--p',progress);
  const point=mobile.matches?innerHeight*.69:innerHeight*.51;
  const next=chapters.filter(el=>el.getBoundingClientRect().top<=point).length;
- if(scene!==next){scene=next;refresh()}
+ if(scene!==next){scene=next;refresh();sync()}
 }
 buttons.forEach(b=>b.addEventListener('click',()=>{val=Number(b.dataset.val);refresh()}));
 run.addEventListener('click',()=>{playing=!playing;refresh();sync()});

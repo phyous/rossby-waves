@@ -3,31 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How rare are extreme matches between planetary waves? · Rossby Waves</title>
-<meta name="description" content="In a model of planetary waves, doubling a high threshold leaves about half as many resonant trios. Explore actual counts and the formula behind them.">
+<title>Two waves can boost a third. · Rossby Waves</title>
+<meta name="description" content="We found a shortcut for counting rare ways ocean waves can transfer energy. In a model test, the formula predicted 21.54 million combinations. A computer counted 21.58 million.">
 <meta name="theme-color" content="#08141c">
 <link rel="canonical" href="https://phyous.github.io/rossby-waves/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://phyous.github.io/rossby-waves/">
-<meta property="og:title" content="How rare are extreme matches between planetary waves?">
-<meta property="og:description" content="In a model of planetary waves, doubling a high threshold leaves about half as many resonant trios. Explore actual counts and the formula behind them.">
+<meta property="og:title" content="Two waves can boost a third.">
+<meta property="og:description" content="We found a shortcut for counting rare ways ocean waves can transfer energy. In a model test, the formula predicted 21.54 million combinations. A computer counted 21.58 million.">
 <meta property="og:image" content="https://phyous.github.io/rossby-waves/preview.png">
-<meta property="og:image:alt" content="A stylized globe with three Rossby wave patterns and a count of qualifying wave trios.">
+<meta property="og:image:alt" content="Illustration of three Rossby waves on a globe. Two waves can give energy to a third when their rhythms and shapes fit.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="How rare are extreme matches between planetary waves?">
-<meta name="twitter:description" content="In a model of planetary waves, doubling a high threshold leaves about half as many resonant trios. Explore actual counts and the formula behind them.">
+<meta name="twitter:title" content="Two waves can boost a third.">
+<meta name="twitter:description" content="We found a shortcut for counting rare ways ocean waves can transfer energy. In a model test, the formula predicted 21.54 million combinations. A computer counted 21.58 million.">
 <meta name="twitter:image" content="https://phyous.github.io/rossby-waves/preview.png">
-<meta name="twitter:image:alt" content="A stylized globe with three Rossby wave patterns and a count of qualifying wave trios.">
+<meta name="twitter:image:alt" content="Illustration of three Rossby waves on a globe. Two waves can give energy to a third when their rhythms and shapes fit.">
 <meta name="citation_title" content="Positive Rossby resonances in a finite box. Tail counts, distinct settings and extremes">
 <meta name="citation_author" content="Youssef, Philip">
 <meta name="citation_author" content="GPT 6.3 Astra">
 <meta name="citation_publication_date" content="2026/12/29">
 <meta name="citation_pdf_url" content="https://phyous.github.io/rossby-waves/paper.pdf">
-<link rel="stylesheet" href="style.css">
-<script src="explore.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="explore.js?v=2" defer></script>
 <noscript><style>.orbit{display:none}.chapters{padding-top:0}.chapter .hint{display:none}.narrative{display:block;max-width:680px}.chapter,.intro{min-height:auto;padding-block:48px}</style></noscript>
 </head>
 <body>
@@ -48,51 +48,85 @@
   <div class="narrative wrap">
     <section class="intro" aria-labelledby="heading">
       <div class="eyebrow"><span class="dash"></span>Ocean &amp; atmospheric physics</div>
-      <h1 id="heading">Twice the cutoff.<br><em>Half the matches.</em></h1>
-      <p>Imagine a dial that changes the speed of ocean waves. Each trio of waves that can fall into step has a setting where it happens. High up on the dial, <strong>double the cutoff and roughly half as many trios remain above it.</strong> That lets us estimate a huge count with one formula.</p>
-      <div class="actions"><a class="cta" href="#story">See how it works <svg class="ic"><use href="#down"/></svg></a><a class="link" href="paper.pdf">Paper <span>PDF</span> <svg class="ic"><use href="#ne"/></svg></a></div>
+      <h1 id="heading">Two waves can<br><em>boost a third.</em></h1>
+      <p>Push a swing at the right moment and it goes higher. Two ocean waves can give a third wave a push like that.</p>
+      <p>We found a shortcut for counting the rare combinations that line up just right. In one model test, <strong>our formula predicted 21.54 million. A computer counted 21.58 million.</strong></p>
+      <div class="actions"><a class="cta" href="#story">See the story <svg class="ic"><use href="#down"/></svg></a><a class="link" href="#why-this-matters">Why this matters <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
       <div class="status"><span></span>Research draft · Awaiting independent review</div>
     </section>
-    <figure class="orbit" aria-label="A stylized globe with three Rossby wave patterns and a count of qualifying wave trios.">
+    <figure class="orbit" aria-label="Illustration of three Rossby waves on a globe. Two waves can give energy to a third when their rhythms and shapes fit.">
       <div class="stage">
-        <div class="picture"><canvas id="figure" width="1400" height="1160" role="img" aria-label="A stylized globe with three Rossby wave patterns and a count of qualifying wave trios."></canvas></div>
+        <div class="picture"><canvas id="figure" width="1400" height="1160" role="img" aria-label="Illustration of three Rossby waves on a globe. Two waves can give energy to a third when their rhythms and shapes fit."></canvas></div>
         <div class="guide">
           <button type="button" class="run" aria-label="Pause animation"><svg class="pause-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg><svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1L15 8 3 15Z"/></svg></button>
-          <div class="modes" role="group" aria-label="Minimum setting as a multiple of the reference scale"><button data-val="32" aria-pressed="true">32×</button><button data-val="64" aria-pressed="false">64×</button><button data-val="128" aria-pressed="false">128×</button><button data-val="256" aria-pressed="false">256×</button></div>
+          <div class="modes" hidden role="group" aria-label="Maximum radius compared with the starting limit">
+            <button data-val="16" aria-pressed="true">Full</button>
+            <button data-val="64" aria-pressed="false">½</button>
+            <button data-val="256" aria-pressed="false">¼</button>
+            <button data-val="1024" aria-pressed="false">⅛</button>
+          </div>
         </div>
         <figcaption class="note" aria-live="polite"></figcaption>
       </div>
     </figure>
     <div class="chapters">
-      <section id="story" class="chapter"><div class="eyebrow"><span class="dash"></span>01 &nbsp; The idea</div>
-        <h2>Three waves can fall into step.</h2><p>When you see a weather map with a big bend in the jet stream, you’re often looking at a Rossby wave. These enormous ripples also travel through the ocean.</p><p>In the right conditions, two waves can combine to drive a third. Their shapes have to fit, and the timing has to work. Physicists call that <strong>resonance</strong>.</p><p class="hint">The globe illustrates three wave patterns. The counts come from a simplified model on a square with wraparound edges.</p></section>
-      <section id="step-2" class="chapter"><div class="eyebrow"><span class="dash"></span>02 &nbsp; The question</div>
-        <h2>What would it take for each trio to match?</h2><p>Imagine a dial that changes how fast different waves travel. In the model it’s tied to a length scale that depends on rotation and how the water is layered.</p><p>Pick three wave patterns. Work out the dial setting that makes their rhythms line up. Write it down. Repeat for every possible trio in the model.</p><p>Now draw a line high up that list. <strong>How many trios need a setting above the line?</strong> That line is our cutoff.</p></section>
-      <section id="step-3" class="chapter"><div class="eyebrow"><span class="dash"></span>03 &nbsp; The pattern</div>
-        <h2>Double it. Then double it again.</h2><p>At 32 times our reference setting, <strong>1,362,978</strong> trios clear the cutoff. At 64 times, just <strong>685,742</strong> do. Go to 128 times and we’re down to <strong>341,944</strong>.</p><p>We worked out a formula that explains why the count keeps dropping by about half over this range. A bigger catalogue of waves lets us test the rule further out.</p><p class="hint">Try 256×. The buttons change which trios we count. The globe is an illustration. The numbers come from counting actual matches in the model.</p></section>
+      <section id="story" class="chapter">
+        <div class="eyebrow"><span class="dash"></span>01 &nbsp; The waves</div>
+        <h2>What makes a good push?</h2>
+        <p>Picture the big bends in the jet stream on a weather map. Those bends are often Rossby waves. The ocean has its own versions of these giant ripples.</p>
+        <p>Sometimes two waves combine to give a third one a push. If the timing is off, the next push can undo the first. When their rhythms and shapes fit, <strong>the pushes can add up.</strong> That’s called resonance.</p>
+        <p>The question we asked was how many different groups of three waves could do this under unusual ocean conditions.</p>
+        <p class="hint">The globe is an illustration. We did the counting in a simplified ocean with wraparound edges.</p>
+      </section>
+      <section id="step-2" class="chapter">
+        <div class="eyebrow"><span class="dash"></span>02 &nbsp; The search</div>
+        <h2>What conditions would each group need?</h2>
+        <p>How fast these waves move depends partly on Earth’s rotation and how the water is layered. Scientists describe their combined effect with a distance called the <strong>deformation radius</strong>.</p>
+        <p>Imagine making a list. Take three wave patterns and work out the radius that would make the timing perfect. Write it next to their names. If they can never match, leave them off the list.</p>
+        <p>We wanted to count the groups that need <strong>an unusually small radius</strong>. We can estimate how many there are without making the whole list.</p>
+        <p class="hint">The buttons change the largest radius we’ll accept. Try cutting it in half.</p>
+      </section>
+      <section id="step-3" class="chapter">
+        <div class="eyebrow"><span class="dash"></span>03 &nbsp; The pattern</div>
+        <h2>Halve the limit. About one in four groups remain.</h2>
+        <p>We started with a small radius limit. About <strong>1.34 billion</strong> groups came in below it. Cut that limit in half and about <strong>343 million</strong> remained.</p>
+        <p>Halve it again and you get about <strong>86 million</strong>. One more time and you’re down to <strong>21.58 million</strong>. All four counts use exactly the same list of possible wave patterns.</p>
+        <p>We worked out why the count drops by about three quarters each time in this range. The formula also tells us how many matches to expect from scratch.</p>
+        <p class="hint">Choose ⅛ to compare the formula with the computer count from our opening example.</p>
+      </section>
     </div>
   </div>
 </div>
-<section class="evidence" id="checks">
+<section class="evidence" id="why-this-matters" aria-labelledby="why-heading">
   <div class="wrap split">
-    <div class="aside"><div class="eyebrow"><span class="dash"></span>Why it matters</div><h2>A way to count without listing every match.</h2></div>
-    <div class="body"><p class="lead">With more wave patterns, the list of possible trios explodes. The formula tells us how many extreme matches to expect before doing that huge search.</p>
-      <p>For one large test, the formula predicted about 21.54 million trios. Counting them with a faster search gave <strong>21,577,398</strong>. That’s within 0.2%.</p>
-<p>We also found just how far the most extreme match can lie. Double the range of wave patterns and the usual scale grows about fourfold. The scale of the largest possible setting grows <strong>32-fold</strong>. The two drift far apart.</p>
-<p class="disclosure">This counts opportunities for waves to interact. To work out how much energy moves in a real ocean, we’d also need the strength of each wave, how strongly they interact and the actual conditions there.</p>
-<details><summary>What does the formula say?</summary>
-<p>Let <em>L</em> be the largest wave index in either direction. The reference setting is <em>L</em>². Count trios whose required setting <em>F</em> exceeds <em>xL</em>². The draft derives a leading count of about <strong>0.020058895 × L⁴ / x</strong>.</p>
-<p>The approximation improves in a limit where <em>L</em> and <em>x</em> grow, with <em>x</em> divided by <em>L</em><sup>4/3</sup> tending to zero. For a fixed list, eventually even the largest setting falls below the cutoff. The interactive example uses <em>L</em> = 216. The larger test uses <em>L</em> = <em>x</em> = 1,024.</p></details>
+    <div class="aside"><div class="eyebrow"><span class="dash"></span>Why this matters</div><h2 id="why-heading">A quick check on a huge search.</h2></div>
+    <div class="body">
+      <p class="lead">Someone building an ocean model could use the formula to estimate the size of a search result before asking a computer to list every match.</p>
+      <p>That helps them plan how much data to store and spot potential mistakes. If a program finds only two million groups where the formula predicts about 21 million, it’s worth checking which groups the program skipped.</p>
+      <p>In our example, the estimate was within <strong>0.2%</strong> of the count. We derived the formula from the wave equations. Its accuracy varies with the test.</p>
+      <p class="disclosure">The groups on this list can require different ocean conditions. Predicting actual energy transfer at a given place and time also requires knowing the conditions there, the strength of the waves and how strongly they interact.</p>
     </div>
   </div>
 </section>
-<section class="evidence">
+<section class="evidence" id="checks">
   <div class="wrap split">
-    <div class="aside"><div class="eyebrow"><span class="dash"></span>How we checked</div><h2>Three trios can share one setting.</h2></div>
-    <div class="body"><p class="lead">Count each trio and that’s three matches. Count different dial settings and it’s just one.</p>
-      <p>Bustamante and Hayat had already worked out how to find the setting for a single trio. We reproduced their count of <strong>308,544 different positive settings</strong> in a smaller example. In that same example, we counted 624,876 trios.</p>
-<p>Our formula counts trios. Finding the corresponding formula for different settings is still open in this work.</p>
-<p>We calculated the constant in the formula two ways and compared direct counts with a faster search that skips entire ranges. You can inspect the <a href="https://github.com/phyous/rossby-waves/blob/main/research/triads.txt">counts behind the buttons</a> and the <a href="https://github.com/phyous/rossby-waves/blob/main/research/intervals.csv">larger tests</a>. The constant came from the derivation before the comparison.</p>
+    <div class="aside"><div class="eyebrow"><span class="dash"></span>How we checked</div><h2>What counts as one match?</h2></div>
+    <div class="body">
+      <p class="lead">If three groups of waves need the same radius, we count three groups. Someone listing the different radii would count just one.</p>
+      <p>Bustamante and Hayat worked out the radius for a single group. We reproduced their count of <strong>308,544 different positive settings</strong> in a smaller test. In that same test, we counted 624,876 groups.</p>
+      <p>Our formula counts groups. The corresponding formula for distinct settings remains an open question in our work.</p>
+      <p>We calculated the constant in our formula two ways and checked our faster search against direct counts on smaller examples. See <a href="https://github.com/phyous/rossby-waves/blob/main/demo/counts.csv">the four counts on this page</a> and <a href="https://github.com/phyous/rossby-waves/blob/main/research/intervals.csv">the paper’s tests</a>.</p>
+      <details>
+        <summary>How does this match the formula in the paper?</summary>
+        <p>Let <em>L</em> be the largest wave index in either direction. In the paper’s units the setting <em>F</em> is 1 divided by the square of the required radius. A group needs a radius below 1/(<em>L</em>√<em>x</em>) exactly when <em>F</em> exceeds <em>xL</em>².</p>
+        <p>The estimated count is <strong>0.020058895 × L⁴ / x</strong>. Doubling the threshold for <em>F</em> roughly halves the count. Halving the radius limit makes that threshold four times as high, so roughly a quarter of the groups remain.</p>
+        <p>We use <em>L</em> = 1,024 and <em>x</em> = 16, 64, 256 and 1,024. “Full” means the initial limit of 1/4,096 in a model square of side 2π. For ⅛ of that limit, the estimate is 21,538,075 and the search finds 21,577,398 groups.</p>
+        <p>The approximation applies as <em>L</em> and <em>x</em> grow with <em>x</em> divided by <em>L</em><sup>4/3</sup> tending to zero. For any fixed list of patterns, shrinking the radius limit far enough eventually leaves no matches.</p>
+      </details>
+      <details>
+        <summary>How extreme can the rarest match be?</summary>
+        <p>The usual scale of <em>F</em> grows like <em>L</em>². We found that the maximum grows on the scale of <em>L</em>⁵. Doubling the range of wave indices multiplies those two scales by 4 and 32 respectively.</p>
+      </details>
     </div>
   </div>
 </section>
