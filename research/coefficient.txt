@@ -1,0 +1,1 @@
+Predicted limit of x N_L(x) / L^4 = 0.020058894932215646 outer quadrature error estimate 2.6042804538735713e-10

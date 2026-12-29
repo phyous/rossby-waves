@@ -1,0 +1,1 @@
+Alternative width quadrature 0.020058894932188362 outer quadrature error estimate 7.844593030714719e-13

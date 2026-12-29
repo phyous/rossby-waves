@@ -1,0 +1,254 @@
+\input{style.tex}
+\newcommand{\running}{Positive Rossby resonances in a finite box}
+\hypersetup{pdftitle={Positive Rossby resonances in a finite box}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\e}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\byline{Positive Rossby resonances in a finite box\\Tail counts, distinct settings and extremes}
+\begin{abstract}
+In the periodic Charney--Hasegawa--Mima model each nondegenerate integer wave triad determines at most one deformation parameter $F$. We count triads in a square box of cutoff $L$ whose resonant setting exceeds $xL^2$. As $x\to\infty$ with $x=o(L^{4/3})$, the count is asymptotic to $CL^4/x$, with $C\simeq0.020058895$ in our convention. For fixed $x\ge0$, the number of distinct settings above the threshold is at least of order $L^{3-\e}$ for every $\e>0$. We derive an Euler product for the fraction of formulas already in lowest terms. Integer settings account for a vanishing fraction of triads, yet the largest setting grows on the order of $L^5$ even when restricted to integer values and primitive triads. Exact enumeration accompanies the arguments.
+\end{abstract}
+
+\section{The counting question}
+On a periodic square of side $2\pi$, the angular frequency of a mode $(k,l)\in\Z^2$ is
+\[
+ \omega(k,l)=-\frac{\beta k}{k^2+l^2+F},\qquad \beta\ne0 .
+\]
+Here $F$ is a nondimensional inverse squared deformation radius. Two modes resonate with their vector sum if their frequencies also add. The question is how the required $F$ varies as the three modes vary. A count of possible matches alone does not give the rate of energy transfer in a system with a prescribed $F$.
+
+Bustamante and Hayat \cite[\S7, Eq.~51 and Fig.~8]{bh} reported 308,544 distinct positive settings at $L=60$, a characteristic scale of order $L^2$ and a possible heavy tail. Their formula for $F$ is our starting point. Related arithmetic classifications and searches \cite{kopp,hayat} specialize to $F=0$. Resonance broadening \cite{harris} varies a mismatch tolerance instead. The counting conventions have also been debated \cite{kk,reply}.
+
+Our convention counts each spatial triad once after removing permutations and an overall sign. Reflection across the horizontal axis is retained. A setting with several triads is weighted by its multiplicity in the tail theorem. We give a separate lower bound on the number of settings. Its leading asymptotic remains open.
+
+\newpage
+\section{Reduction and the maximum setting}
+Consider nonzonal modes with distinct squared lengths and nonzero cross product, all components bounded in absolute value by $L$. Orient the triple summing to zero so two horizontal components are positive. Denote these by $p,q$ and put $s=p+q$. The output has horizontal component $s$. Write $A,B,H$ for the respective squared lengths. Then
+\[
+ \frac{p}{A+F}+\frac q{B+F}=\frac s{H+F},\quad
+ D=pA+qB-sH,\quad N=(pB+qA)H-sAB .
+\]
+Clearing denominators gives $DF=N$. Two useful identities are
+\begin{align}
+ sN+(pB+qA)D&=pq(A-B)^2,\label{eq1}\\
+ N+DH&=-s(A-H)(B-H).\label{eq2}
+\end{align}
+Positive resonance requires $D>0$ by \eqref{eq1}. The vertical components must have opposite nonzero signs, since otherwise $H$ exceeds both $A$ and $B$. We thus label the inputs $(p,u),(q,-v)$, with $p,q,u,v>0$, $s\le L$, $u,v\le L$. Hence
+\[
+ A=p^2+u^2,\qquad B=q^2+v^2,\qquad H=s^2+(u-v)^2 .
+\]
+Conversely $D,N>0$ suffice. By \eqref{eq2}, $H$ lies strictly between $A$ and $B$, and the cross product is nonzero. Let $N_L(x)$ count these tuples with $F=N/D>xL^2$, and $U_L(x)$ count the distinct resulting values. Reflection takes $(p,q,u,v)$ to $(q,p,v,u)$ and has no fixed point here.
+
+\begin{theorem}\label{max}
+The largest positive setting is $\Theta(L^5)$. The same order holds for integer settings on primitive tuples, those with $\gcd(p,q,u,v)=1$.
+\end{theorem}
+\begin{proof}
+Since $D$ is a positive integer and $N=O(L^5)$, the upper bound is immediate. For the lower bound consider the affine family
+\[
+ (p,q,u,v)=(42,22,51,99)n+(11,85,48,80),\quad n\ge0 .
+\]
+The minors on the first two and first and third coordinates are coprime, so every tuple is primitive. Substitution cancels all positive powers of $n$ in $D$, giving $D=201760$ and
+\begin{align*}
+ N/800={}&632478 n^5+4600765 n^4+11678756 n^3\\
+         &+12908722 n^2+6075174 n+591925.
+\end{align*}
+Thus $F$ is five times this polynomial divided by 1261. At $n=184$ we obtain $F=550119668618845$. All $n\equiv184\bmod1261$ give integers. For large $L$ choose the largest such $n$ with $99n+80\le L$. Then $n\sim L/99$ and every box constraint holds.
+\end{proof}
+
+\newpage
+\section{The high tail}
+\begin{theorem}\label{tail}
+If $x=x(L)\to\infty$ with $x=o(L^{4/3})$, then
+\[
+ xN_L(x)/L^4\longrightarrow C\simeq0.020058895 .
+\]
+The exact constant is given by \eqref{integral}. Each fixed residue class of the four coordinates modulo any fixed $m$ contributes $1/m^4$ of this limit.
+\end{theorem}
+
+For comparison, with $x$ fixed and nonnegative, $N_L(x)/L^4$ converges to the four-dimensional volume $\V(x)$ of the same inequalities at unit scale. Even uniformly in $x$, the error is $O(1/L)$. On each coordinate line the polynomial sign tests cut out boundedly many intervals, so each sum can be replaced by an integral with this error. This also works for fixed residue classes. To go beyond $x=o(L)$ we need control of a thinner layer.
+
+In this section $p,q,u,v$ denote coordinates divided by $L$ and $N,D$ are evaluated on those rescaled coordinates. The ratio $N/D$ is now the physical setting divided by $L^2$. First take $v\le u$, with a final factor two by reflection, adjusting the diagonal as explained below. Set $t=1/x$, $T=p^2+pq+q^2$. By \eqref{eq1} the condition is
+\begin{equation}\label{ineq}
+ 0<D<tG_t,\qquad
+ D=2suv-qu^2-pv^2-3pqs,\quad
+ G_t=\frac{pq(A-B)^2}{s+t(pB+qA)}.
+\end{equation}
+Since $D_v=2(su-pv)\ge 2qu$, an admissible $v$ needs $u>u_0=\sqrt{3pq}$, by $D(u,u)=s(u^2-3pq)$. There is a unique root in $[0,u]$ at
+\[
+ f(u)=\frac{su-\sqrt{T u^2-3p^2qs}}p,\qquad u_0\le u\le1 .
+\]
+Throughout the layer, $0<v-f(u)\le 2t/u$ since $G_t\le 4pq/s$. For fixed $p,q>0$ and $u$ in a closed subinterval of $(u_0,1]$, its upper boundary is
+\begin{equation}\label{width}
+ f(u)+t w(u)+O(t^2),\qquad
+ w(u)=\frac{G_0(p,q,u,f(u))}{2(su-pf(u))}.
+\end{equation}
+This follows by the implicit function theorem since $D_v>0$. The width is zero if $G_t$ vanishes at the root. The expansion is uniform when $p,q$ vary near a fixed interior pair and $u$ stays away from the moving lower endpoint. The next lemma controls lattice rounding at the two boundaries.
+
+\newpage
+\subsection{Discrepancy along the pole curve}
+\begin{lemma}\label{disc}
+For $p,q\ge1/L$, $s\le1$, an interval $J\subseteq[u_0,1]$, and an arc $I$ modulo one,
+\[
+ \left|\sum_{U/L\in J}\left(\ind_I(\{L f(U/L)\})-|I|\right)\right|
+ \ll \frac{L^{2/3}}{\sqrt{pq}}.
+\]
+Here $U$ ranges over integers. The bound holds with a constant depending on $m$ if we restrict $U$ to one class modulo $m$ and replace the phase by $(L f(U/L)-j)/m$, with fixed $m,j$. Endpoint inclusion can be chosen arbitrarily.
+\end{lemma}
+\begin{proof}
+Differentiation gives
+\[
+ f''(u)=\frac{3pq s T}{(T u^2-3p^2qs)^{3/2}}\ge 3pq .
+\]
+This is decreasing, with $f'(u_0)=-p/q$ and $f'(1)\le1$. Its maximum is polynomially bounded in $L$ since the radicand at $u_0$ equals $q^2u_0^2$. Split $J$ into $O(\log(2L))$ intervals on which $f''$ lies between $K$ and $2K$, starting at $K=3pq$ and doubling.
+
+For the $h$th Fourier sum on such an interval of length $b$, apply the second derivative test \cite{gk} to $h L f(U/L)$. Its second derivative is between $hK/L$ and $2hK/L$. The bound is
+\[
+ O\left(b\sqrt{hLK}+\sqrt{L/(hK)}+1\right).
+\]
+Indeed, if $Lb<1$ we use a trivial bound. Restriction to a progression followed by phase division by $m$ changes only constants. Summing, we use
+\[
+ \sum b\sqrt K \le \int_{u_0}^1\sqrt{f''(u)}\,\dd u
+ \le \sqrt{1+p/q},\qquad
+ \sum K^{-1/2}\ll (pq)^{-1/2}.
+\]
+The first estimate follows from Cauchy--Schwarz and the second is a geometric sum. The Erd\H{o}s--Tur\'an discrepancy inequality \cite{kn} with $H_0=\lfloor L^{1/3}\rfloor$ bounds the absolute discrepancy by a constant times
+\[
+ \frac{L}{H_0}+\sum_{h=1}^{H_0}\frac{1}{h}
+ \left(\sqrt{hL(1+p/q)}+\sqrt{L/(hpq)}+\log(2L)\right)
+ \ll L^{2/3}(pq)^{-1/2}.
+\]
+Endpoint choices follow by approximation with slightly larger or smaller arcs.
+\end{proof}
+
+\newpage
+\subsection{Summing the thin layer}
+\begin{proof}[Proof of Theorem~\ref{tail}]
+Let $B_L(p,q)$ count admissible $(U,V)=(Lu,Lv)$ at each horizontal grid pair with $v\le u$. For a constant strip width $b$ in rescaled units over $J$, the number of points with $0<V-Lf(U/L)<Lb$ is
+\[
+ L^2b|J|+O\big(Lb+L^{2/3}/\sqrt{pq}\big).
+\]
+In fact each row contributes an integer part and an arc test, with endpoint corrections bounded by Lemma~\ref{disc}. If $U,V$ are restricted to fixed classes modulo $m$, the main term is divided by $m^2$ and only the error constant changes.
+
+Along any sequence of horizontal pairs tending to an interior $(p,q)$, approximate $w$ in \eqref{width} from above and below by step functions away from $u_0$. On each fixed interval the strip estimate, divided by $L^2 t$, has error tending to zero since $x=o(L^{4/3})$. A length-$\delta$ interval about $u_0$ contributes $O_{p,q}(\delta)+o(1)$ in this normalization by the bound $2t/u$. This includes all possible diagonal points $v=u$ for large $L$, since there $s(u^2-3pq)<4t$. Letting the mesh and $\delta$ decrease to zero proves $B_L/(L^2t)\to\int_{u_0}^1 w\,\dd u$ for either diagonal convention.
+
+For domination split $[u_0,1]$ into dyadic intervals $[r,2r]$ truncated at 1. Each contributes at most $O(L^2t+L^{2/3}/\sqrt{pq})$, using $b=2t/r$ and $Lr\ge1$. Thus $B_L/(L^2t)$ is dominated by a constant times $(1+|\log(pq)|)/\sqrt{pq}$, integrable on the unit square. This bound also dominates the step functions evaluated at upper grid endpoints, by monotonicity. For a progression one can use cells of side $m/L$ ending at the prescribed grid points, clipped at the axes and set to zero outside the triangle. The first partial cells have vanishing total contribution by the same bound, since their full area is at most $m^2$ times their clipped area. Dominated convergence now gives $C=2\int_{p+q\le1}\int_{u_0}^1 w\,\dd u\,\dd p\,\dd q$ over positive $p,q$. The two reflected halves give equal limits also after residue restrictions, which simply permute the assigned classes.
+
+For numerical evaluation change variables to $a=p/s$, $d=v/u$, $r=s/u$. The volume element is $u^3 r\,\dd u\,\dd r\,\dd a\,\dd d$. Write $R=[2d-(1-a)-ad^2]/[3a(1-a)]$. In the continuum limit \eqref{ineq} becomes a strip in $R-r^2$ with width to first order $t u^2[1-d^2+(2a-1)R]^2/3$ at $0<R<1/u^2$. Indeed $D=3a(1-a)su^2(R-r^2)$. Before taking the limit the scaled width is bounded by $4/(3u^2)$, integrable with the $u^3$ factor. This continuum limit also equals the integral of $2w$ by \eqref{width} and $2t/u$. Integrating $u$ gives
+\begin{equation}\label{integral}
+ C=\frac1{18}\int_{\substack{0<a,d<1\\R>0}}
+ \frac{[1-d^2+(2a-1)R]^2}{\max(1,R)^3}\,\dd a\,\dd d>0 .
+\end{equation}
+\end{proof}
+
+\newpage
+\section{Arithmetic of the settings}
+Return to integer coordinates. A primitive tuple may still give a reducible fraction $N/D$. We therefore count common factors in the two polynomials of Section~2 directly.
+
+\begin{theorem}\label{arith}
+For each fixed $x\ge0$, the fraction of the $N_L(x)$ tuples with $\gcd(N,D)=1$ tends to
+\begin{equation}\label{rho}
+ \rho=\prod_{\ell\ {\rm prime}}(1-b_\ell/\ell^4)\simeq0.08522,
+\end{equation}
+where $b_2=10$, $b_3=45$ and, writing $\chi$ for the quadratic character modulo $\ell>3$,
+\begin{align*}
+ b_\ell={}&\ell^2+3(\ell-1)(2\ell-1)+(\ell-1)(\ell-2)(1+\chi(-1))\\
+ &+(\ell-1)(\ell-3-\chi(-3))(1+\chi(3)).
+\end{align*}
+In particular, for each $\e>0$, $U_L(x)\gg_{x,\e} L^{3-\e}$. The proportion of tuples yielding integer $F$ tends to zero both at fixed $x$ and in the range of Theorem~\ref{tail}.
+\end{theorem}
+
+\paragraph{Local factors.}
+Count the simultaneous zeros of $D$ and $N$ over $\F_\ell$. Enumeration gives the two small factors. For $\ell>3$, $p=q=0$ gives $\ell^2$ zeros. On each of the three lines $p=0$, $q=0$, $s=0$, omitting the origin in the $(p,q)$-plane, $D=0$ implies $N=0$ and cuts two distinct lines in $(u,v)$. For example at $p=0$, $D=qu(2v-u)$ and $N=-u^2D$. At $s=0$, $N=-HD$. This gives the first two terms.
+
+When $pqs\ne0$, \eqref{eq1} and $D=0$ force $A=B=H$. If $A=0$, then $u^2=-p^2$, $uv=pq$ and $v^2=-q^2$. There are $1+\chi(-1)$ choices, yielding the third term. For $A\ne0$, the vectors $(p,u)$ and $(q,-v)$ have the same squared length and their dot product is $-A/2$. In the orthogonal basis $(p,u),(-u,p)$ the second vector has coefficients $-1/2$ and $\pm\sqrt3/2$. Given $p,q$, each choice uniquely determines $u,v$ with $A=4T/3$. Thus we must omit the $1+\chi(-3)$ roots of $T=0$ in $q/p$, none equal to zero or $-1$. This proves the formula for $b_\ell$.
+
+\paragraph{Large prime control.}
+Fixed sets of primes give the finite products by the Chinese remainder theorem and the fixed-threshold volume approximation. Here $\V(x)>0$ for every fixed $x$, by the positive continuum tail just computed. For $Y<\ell\le L$ each common zero lifts to at most $(2L/\ell)^4$ grid points. Since $b_\ell=O(\ell^2)$, these primes cost $O(L^4/Y)$ tuples.
+
+\newpage
+For $\ell>L$ the horizontal factors $p,q,s$ are nonzero modulo $\ell$. The classification above implies
+\[
+ \ell\mid (p^2+u^2)\big(3u^2-(p+2q)^2\big).
+\]
+The integer on the right is nonzero, since $\sqrt3$ is irrational, and has size $O(L^4)$. There are at most a bounded number of prime divisors exceeding $L$ for each $p,q,u$. Each allows at most two possible $v$ by $v^2\equiv A-q^2\bmod \ell$. This costs $O(L^3)$ tuples. Letting $Y\to\infty$ proves \eqref{rho}. The product is positive since $b_\ell<\ell^4$ and $\sum b_\ell/\ell^4<\infty$. The decimal is obtained by truncation at $10^6$. For example $b_\ell\le 11\ell^2$ bounds the absolute tail error by $11/10^6$ before rounding.
+
+\paragraph{Distinct values.}
+Restrict to the positive proportion just shown to need no cancellation. A fixed setting determines $N,D$ uniquely on these tuples. For each of $O(L)$ choices of $j=u-v$, \eqref{eq2} implies
+\[
+ s\mid N+D j^2.
+\]
+This positive integer has size $O(L^5)$, giving $O_\e(L^{\e/2})$ choices of $s$ by the elementary divisor bound. Now $H=s^2+j^2$ is known, and
+\[
+ (A-H)(B-H)=-(N+DH)/s .
+\]
+This nonzero integer gives $O_\e(L^{\e/2})$ ordered signed divisor pairs. Finally
+\[
+ p=\frac{D-s(B-H)}{A-B},\quad q=s-p,\quad u=\sqrt{A-p^2},\quad v=u-j .
+\]
+Each setting therefore accounts for at most $O_\e(L^{1+\e})$ of the coprime formulas. Dividing their count by this bound proves the assertion about $U_L(x)$.
+
+\paragraph{Integer values.}
+For $\ell>3$ consider $D=0$ modulo $\ell$ with $pqsT\ne0$. For each of $\ell^2+O(\ell)$ possible horizontal pairs,
+\[
+ (pv-su)^2-Tu^2=-3p^2qs
+\]
+has $\ell-\chi(T)$ solutions. Indeed $\sum_z\chi(z^2-c)=-1$ for any $c\ne0$, by factoring the difference of two squares to count pairs. Removing the common zeros of $D,N$ thus leaves at least $\ell^3-O(\ell^2)$ tuples on which $N/D$ cannot be an integer. For any finite set of sufficiently large primes, residue equidistribution gives an upper bound on the limiting integer share by the product of $1-1/(2\ell)$ over the set. The divergence of the sum of prime reciprocals finishes the proof. The same argument excludes any fixed bound on the reduced denominator by taking primes above that bound. \hfill$\square$
+
+\newpage
+\section{Numerical checks}
+\begin{figure}[h]
+\centering\includegraphics[width=.99\linewidth]{counts.pdf}
+\caption{Left, two paths through the tail regime. Right, fractions of all tuples with $F>0$ whose formula is coprime or whose setting is an integer. Dashed lines show \eqref{integral} and \eqref{rho}. No parameter was fitted to the lattice counts.}
+\end{figure}
+
+\paragraph{Interval census.}
+For fixed integer $p,q,u$, reflection lets us take $1\le v\le u$. By monotonicity we can find the first integer with $D>0$ by binary search. For $x\ge1$, the function
+\[
+ pq(A-B)^2-D[pB+qA+sxL^2]
+\]
+decreases strictly on this interval wherever $D>0$. The derivative of its first term is at most $4pquq^2$ since $B-A\le q^2$. The derivative of the subtracted term is at least $2qu sL^2$, and $4pq\le s^2\le L^2$. Thus a second binary search locates the last qualifying integer. Counting per threshold takes $O(L^3\log L)$ integer operations, before any sorting for distinct settings. The intervals are nested for all real $x\ge1$, so a row maximum above $L^2$ occurs at its first $v$. Only rows with $v<u$ are doubled. At $L=1024$, $x=32$ the count was 681,106,444, giving $0.019822806$ in Fig.~1(a).
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ $L=x$ & $N_L(x)$ & $U_L(x)$ & $N_L(x)/2-U_L(x)$ & $xN_L(x)/L^4$ \\
+\midrule
+64 & 5,286 & 2,640 & 3 & 0.0201645\\
+128 & 41,992 & 20,990 & 6 & 0.0200233\\
+256 & 337,668 & 168,823 & 11 & 0.0201266\\
+512 & 2,697,762 & 1,348,852 & 29 & 0.0200999\\
+768 & 9,107,424 & 4,553,691 & 21 & 0.0201054\\
+1024 & 21,577,398 & 10,788,665 & 34 & 0.0200955\\
+\bottomrule
+\end{tabular}
+\end{center}
+The excess beyond one reflected pair per setting is small here. This need not hold in other regimes. For example at $L=60$ and $x=0$ the excess is $312438-308544=3894$. No bound in Theorem~\ref{arith} establishes asymptotic equality of $N_L/2$ and $U_L$.
+
+\newpage
+\paragraph{Counting conventions.}
+At $L=60$ our direct four-loop enumeration finds 624,876 tuples for $F>0$ and 21,780 for positive integer $F$. There are exactly 308,544 distinct positive settings, agreeing with \cite[Fig.~8]{bh}. The published totals of 633,360 and 22,460 include differences from our convention. If one also counts exchanged inputs in the tie $p=q$, one adds 8,456 and 652 respectively. Including 28 cases at $F=0$ then reproduces both totals. We have not inspected the original implementation.
+
+For a check without a prescribed choice of signs we enumerated all ordered signed inputs at $L=6,10,15$. At \emph{every} positive setting the count was 12 times the one used here. The factor comes from three choices of output, two orders and two global signs. Reflection across the horizontal axis remains separate. This convention is kinematic and makes no statement about independent real or complex amplitudes.
+
+\paragraph{Arithmetic checks.}
+Two quadratures, one of \eqref{integral} and one of the width in \eqref{width}, agree within $3\times10^{-14}$. This is a consistency check only. At $L=240$, among 161,439,116 tuples with $F>0$ we found 13,885,728 coprime formulas and 566,670 integer settings counted with multiplicity. Along $x=L=240$ the integer fraction was still $44,902/277,318$, illustrating how slowly a vanishing share can decay. We enumerated every residue tuple at the primes through 31 to test the local factors. The explicit family in Theorem~\ref{max} was checked by exact evaluation at six arguments, enough for identities of degree at most five, and by substitution in the original frequency equation.
+
+\paragraph{Scope.}
+These calculations test the lattice model. The largest setting need not be accessible in an experiment. At $L=1024$ the largest setting found was $139576985953939$, attained by $(857,110,743,279)$. Theorem~\ref{max} establishes an exponent and does not estimate an optimal leading constant. The principal unresolved issue for comparison with \cite{bh} is how repeated rational values affect the limiting distribution when each distinct $F$ receives equal weight.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength\itemsep{1pt}
+\bibitem{bh} M. D. Bustamante and U. Hayat, Complete classification of discrete resonant Rossby/drift wave triads on periodic domains, \emph{Commun. Nonlinear Sci. Numer. Simul.} (2013), \arx{1210.2036v2}.
+\bibitem{kopp} G. S. Kopp, The arithmetic geometry of resonant Rossby wave triads, \emph{SIAM J. Appl. Algebra Geom.} (2017), \arx{1605.04637}.
+\bibitem{hayat} U. Hayat, S. Amanullah, S. Walsh and M. D. Bustamante, Discrete resonant Rossby/drift wave triads, \arx{1804.03092}.
+\bibitem{harris} J. Harris, C. Connaughton and M. D. Bustamante, Percolation transition in the kinematics of nonlinear resonance broadening, \arx{1212.5336}.
+\bibitem{kk} A. Kartashov and E. Kartashova, \arx{1307.8272}, \arx{1309.0992} and \arx{1310.5625}.
+\bibitem{reply} M. D. Bustamante, U. Hayat, P. Lynch and B. Quinn, \arx{1309.0405} and \arx{1309.5513}.
+\bibitem{gk} S. W. Graham and G. Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, Cambridge University Press (1991).
+\bibitem{kn} L. Kuipers and H. Niederreiter, \emph{Uniform Distribution of Sequences}, Wiley (1974).
+\end{thebibliography}
+\endgroup
+\end{document}

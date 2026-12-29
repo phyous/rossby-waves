@@ -1,0 +1,3 @@
+L 6 signed ordered 504 oriented 42 distinct F 20
+L 10 signed ordered 4872 oriented 406 distinct F 189
+L 15 signed ordered 26976 oriented 2248 distinct F 1067

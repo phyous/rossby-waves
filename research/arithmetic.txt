@@ -1,0 +1,23 @@
+family n 0 F 2959625/1261
+family n 1 F 182439100/1261
+family n 2 F 96791825/97
+family n 3 F 4883382380/1261
+family n 4 F 14021629345/1261
+family n 5 F 2563654700/97
+family n 184 F 550119668618845
+family n 1445 F 15879037455441449900
+family n 100000000 F 31623902300382558393780645436103037587002959625/1261
+prime 5 D zero and N nonzero 48 relative to prime cubed 0.384 common zero 157
+prime 7 D zero and N nonzero 144 relative to prime cubed 0.419825 common zero 283
+prime 11 D zero and N nonzero 840 relative to prime cubed 0.631104 common zero 931
+prime 13 D zero and N nonzero 1584 relative to prime cubed 0.720983 common zero 1549
+prime 17 D zero and N nonzero 3648 relative to prime cubed 0.74252 common zero 2353
+prime 19 D zero and N nonzero 5184 relative to prime cubed 0.755795 common zero 2359
+prime 23 D zero and N nonzero 9768 relative to prime cubed 0.802827 common zero 4423
+prime 29 D zero and N nonzero 20496 relative to prime cubed 0.840379 common zero 7141
+prime 31 D zero and N nonzero 25200 relative to prime cubed 0.845893 common zero 6451
+small factors 10 45
+Euler product through 31 0.09000855470352898
+Euler product through 997 0.08531780469608527
+Euler product through 99991 0.08522084017660224
+Euler product through 999983 0.08522027701774972
