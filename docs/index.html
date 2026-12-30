@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two waves can boost a third. · Rossby Waves</title>
-<meta name="description" content="We found a shortcut for counting rare ways ocean waves can transfer energy. In a model test, the formula predicted 21.54 million combinations. A computer counted 21.58 million.">
+<meta name="description" content="We estimated how many groups of three waves could resonate across different ocean conditions in a model. The estimate was 21.54 million. A computer counted 21.58 million.">
 <meta name="theme-color" content="#08141c">
 <link rel="canonical" href="https://phyous.github.io/rossby-waves/">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://phyous.github.io/rossby-waves/">
 <meta property="og:title" content="Two waves can boost a third.">
-<meta property="og:description" content="We found a shortcut for counting rare ways ocean waves can transfer energy. In a model test, the formula predicted 21.54 million combinations. A computer counted 21.58 million.">
+<meta property="og:description" content="We estimated how many groups of three waves could resonate across different ocean conditions in a model. The estimate was 21.54 million. A computer counted 21.58 million.">
 <meta property="og:image" content="https://phyous.github.io/rossby-waves/preview.png">
 <meta property="og:image:alt" content="Illustration of three Rossby waves on a globe. Two waves can give energy to a third when their rhythms and shapes fit.">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Two waves can boost a third.">
-<meta name="twitter:description" content="We found a shortcut for counting rare ways ocean waves can transfer energy. In a model test, the formula predicted 21.54 million combinations. A computer counted 21.58 million.">
+<meta name="twitter:description" content="We estimated how many groups of three waves could resonate across different ocean conditions in a model. The estimate was 21.54 million. A computer counted 21.58 million.">
 <meta name="twitter:image" content="https://phyous.github.io/rossby-waves/preview.png">
 <meta name="twitter:image:alt" content="Illustration of three Rossby waves on a globe. Two waves can give energy to a third when their rhythms and shapes fit.">
 <meta name="citation_title" content="Positive Rossby resonances in a finite box. Tail counts, distinct settings and extremes">
@@ -50,7 +50,7 @@
       <div class="eyebrow"><span class="dash"></span>Ocean &amp; atmospheric physics</div>
       <h1 id="heading">Two waves can<br><em>boost a third.</em></h1>
       <p>Push a swing at the right moment and it goes higher. Two ocean waves can give a third wave a push like that.</p>
-      <p>We found a shortcut for counting the rare combinations that line up just right. In one model test, <strong>our formula predicted 21.54 million. A computer counted 21.58 million.</strong></p>
+      <p>We found a shortcut for counting rare groups of three waves that could do this under different conditions in a model ocean. <strong>Our formula predicted 21.54 million groups. A computer counted 21.58 million.</strong></p>
       <div class="actions"><a class="cta" href="#story">See the story <svg class="ic"><use href="#down"/></svg></a><a class="link" href="#why-this-matters">Why this matters <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a></div>
       <div class="status"><span></span>Research draft · Awaiting independent review</div>
     </section>
@@ -120,7 +120,7 @@
         <summary>How does this match the formula in the paper?</summary>
         <p>Let <em>L</em> be the largest wave index in either direction. In the paper’s units the setting <em>F</em> is 1 divided by the square of the required radius. A group needs a radius below 1/(<em>L</em>√<em>x</em>) exactly when <em>F</em> exceeds <em>xL</em>².</p>
         <p>The estimated count is <strong>0.020058895 × L⁴ / x</strong>. Doubling the threshold for <em>F</em> roughly halves the count. Halving the radius limit makes that threshold four times as high, so roughly a quarter of the groups remain.</p>
-        <p>We use <em>L</em> = 1,024 and <em>x</em> = 16, 64, 256 and 1,024. “Full” means the initial limit of 1/4,096 in a model square of side 2π. For ⅛ of that limit, the estimate is 21,538,075 and the search finds 21,577,398 groups.</p>
+        <p>We use <em>L</em> = 1,024 and <em>x</em> = 16, 64, 256 and 1,024. “Full” means the initial limit of 1/4,096 in a model square of side 2π. At ⅛ of that limit, the rounded coefficient above gives an estimate of 21,538,075 groups. The search finds 21,577,398.</p>
         <p>The approximation applies as <em>L</em> and <em>x</em> grow with <em>x</em> divided by <em>L</em><sup>4/3</sup> tending to zero. For any fixed list of patterns, shrinking the radius limit far enough eventually leaves no matches.</p>
       </details>
       <details>

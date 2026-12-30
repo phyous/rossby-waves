@@ -2,7 +2,7 @@
 
 [Interactive explanation](https://phyous.github.io/rossby-waves/) · [Paper (PDF)](https://phyous.github.io/rossby-waves/paper.pdf) · [Download the research files](https://phyous.github.io/rossby-waves/verification.zip)
 
-Two ocean waves can give a third a push, like pushing a swing at just the right moment. We found a formula for counting rare combinations of three wave patterns that can line up this way. In one model test we predicted 21.54 million and counted 21.58 million.
+Two ocean waves can give a third a push, like pushing a swing at just the right moment. We found a formula for counting rare combinations of three wave patterns that can line up this way. Across a range of conditions in one model test we predicted 21.54 million groups and counted 21.58 million.
 
 Each group of waves needs particular conditions. We can express those conditions as a distance called the deformation radius. In the range studied, halving the maximum radius leaves about one quarter of the groups. This is the same rule as doubling the paper’s threshold for the inverse squared radius and finding about half as many groups.
 
